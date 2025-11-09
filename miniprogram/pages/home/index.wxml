@@ -1,0 +1,32 @@
+<view class="container">
+  <!-- 滚动列表 -->
+  <scroll-view scroll-y class="goods-list">
+    <view class="goods-inner">
+      <block wx:if="{{goodsList && goodsList.length > 0}}">
+        <block wx:for="{{goodsList}}" wx:key="_id">
+          <view class="item" bindtap="goDetail" data-id="{{item._id}}">
+            <image src="{{item.images[0]}}" mode="aspectFit" class="thumb"/>
+            <view class="meta">
+              <view class="title">{{item.title}}</view>
+              <view class="desc">{{item.desc}}</view>
+              <view class="price">￥{{item.price}}</view>
+            </view>
+          </view>
+        </block>
+      </block>
+
+      <!-- 空列表占位 -->
+      <view wx:else class="item empty-item">
+        <view class="thumb"></view>
+        <view class="meta">
+          <view class="title"></view>
+          <view class="desc"></view>
+          <view class="price"></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ✅ 发布按钮 -->
+  <button bindtap="goPublish" class="publish-btn">发布商品</button>
+</view>

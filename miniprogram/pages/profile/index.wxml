@@ -1,0 +1,12 @@
+<view class="profile-page">
+  <block wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"/>
+    <view class="nickname">{{userInfo.nickName}}</view>
+  </block>
+
+  <block wx:else>
+    <button open-type="getUserInfo" bindtap="onLogin" class="login-btn">
+      微信一键登录
+    </button>
+  </block>
+</view>

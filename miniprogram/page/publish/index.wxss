@@ -1,0 +1,57 @@
+/* 外层容器，让整个发布表单居中显示 */
+.publish-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* 水平居中对齐 */
+  gap: 20rpx;
+  width: 100%;
+  min-height: 100vh;        /* 占满屏幕高度 */
+  background-color: #f8f8f8;
+  box-sizing: border-box;
+  padding: 40rpx 0;
+}
+
+/* 每一行容器，限制输入框宽度 */
+.row {
+  width: 90%;
+  max-width: 700rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 输入框和文本域 */
+.row input,
+.row textarea {
+  width: 100%;
+  padding: 18rpx;              /* 加大内边距 */
+  border-radius: 12rpx;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  min-height: 80rpx;           /* 设置统一最低高度 */
+  line-height: 40rpx;          /* 让文字更居中 */
+}
+
+/* 图片预览 */
+.preview {
+  width: 160rpx;
+  height: 160rpx;
+  margin-right: 12rpx;
+  margin-top: 12rpx;
+  border-radius: 12rpx;
+  object-fit: cover;
+}
+
+/* 发布按钮 */
+.submit-btn {
+  width: 90%;
+  max-width: 700rpx;
+  background: #1aad19;
+  color: #fff;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-top: 40rpx;
+  font-size: 30rpx;
+  text-align: center;
+}

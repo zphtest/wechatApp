@@ -1,0 +1,98 @@
+/* 整体容器 */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f8f8f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* scroll-view 容器 */
+.goods-list {
+  width: 100%;
+  flex: 1;
+}
+
+/* 内层内容，控制 item 居中 */
+.goods-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* ✅ 每条 item 居中 */
+  gap: 40rpx;
+  padding: 40rpx 0 140rpx; /* ✅ 给底部按钮留空间 */
+  box-sizing: border-box;
+}
+
+/* 每条商品 */
+.item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 90%;
+  max-width: 700rpx;
+  margin: 0 auto; /* ✅ 再加一层兜底居中 */
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+
+/* 左边图片 */
+.thumb {
+  width: 200rpx;
+  height: 200rpx;
+  object-fit: contain;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background-color: #f0f0f0;
+}
+
+/* 右边文字，上中下布局 */
+.meta {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200rpx;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.price {
+  font-size: 28rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+/* ✅ 发布按钮（悬浮） */
+.publish-btn {
+  position: fixed;
+  bottom: 60rpx;
+  right: 40rpx;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: #07c160;
+  color: #fff;
+  font-size: 26rpx;
+  line-height: 120rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.25);
+  border: none;
+  z-index: 10;
+}

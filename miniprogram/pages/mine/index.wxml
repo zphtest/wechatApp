@@ -1,0 +1,22 @@
+<view class="mine-page">
+  <!-- 用户已登录 -->
+  <block wx:if="{{userInfo}}">
+    <view class="user-card">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <view class="nickname">{{userInfo.nickName}}</view>
+    </view>
+  </block>
+
+  <!-- 用户未登录 -->
+  <block wx:else>
+    <view class="login-section">
+      <image class="default-avatar" src="/icons/default_avatar.png" />
+      <button open-type="getUserProfile"
+              bindtap="onLogin"
+              class="login-btn">
+        微信一键登录
+      </button>
+      <view class="tip-text">登录后可管理和发布商品</view>
+    </view>
+  </block>
+</view>

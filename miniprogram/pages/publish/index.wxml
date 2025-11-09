@@ -1,0 +1,12 @@
+<view class="publish-form">
+  <view class="row"><input placeholder="标题（必填）" value="{{title}}" bindinput="onInputTitle"/></view>
+  <view class="row"><input placeholder="价格（元）" value="{{price}}" bindinput="onInputPrice" type="number"/></view>
+  <view class="row"><textarea placeholder="描述" value="{{desc}}" bindinput="onInputDesc"></textarea></view>
+  <view class="row">
+    <button bindtap="chooseImage">选择图片（最多3张）</button>
+    <block wx:for="{{images}}" wx:key="{{index}}">
+      <image src="{{item}}" class="preview"/>
+    </block>
+  </view>
+  <button bindtap="submit" class="submit-btn">发布</button>
+</view>

@@ -1,0 +1,4 @@
+.info { background:#fff; padding:12px; margin-top:8px; border-radius:8px; }
+.title { font-size:18px; font-weight:600; margin-bottom:6px; }
+.price { color:#ff6b6b; font-size:17px; margin-bottom:8px; }
+.contact-btn { background:#07c160; color:#fff; padding:12px; border-radius:8px; margin-top:12px; width:100%; }
