@@ -1,62 +1,59 @@
-const app = getApp()
 const db = wx.cloud.database()
+const USERS_COLLECTION = 'Users'
 
 Page({
   data: {
-    userInfo: null
+    userInfo: null,
+    avatarUrl: '',
+    nickName: ''
   },
 
-  onLoad() {
-    this.checkUser()
-  },
-
-  // 检查是否已登录（从数据库中取）
-  async checkUser() {
-    try {
-      const openidRes = await wx.cloud.callFunction({ name: 'loginUser', data: {} })
-      const openid = openidRes.result && openidRes.result.openid
-      if (!openid) return
-
-      const res = await db.collection('Users').where({ openid }).get()
-      if (res.data.length > 0) {
-        this.setData({
-          userInfo: {
-            nickName: res.data[0].nickname,
-            avatarUrl: res.data[0].avatarUrl
-          }
-        })
-      }
-    } catch (err) {
-      console.error('checkUser error', err)
+  async onLoad() {
+    // 自动获取当前 openid 对应的用户信息
+    const res = await wx.cloud.callFunction({ name: 'loginUser', data: { action: 'get' } })
+    if (res.result && res.result.data) {
+      this.setData({ userInfo: res.result.data })
     }
   },
 
-  // 用户点击登录按钮
-  onLogin() {
-    wx.getUserProfile({
-      desc: '用于完善会员资料',
-      success: async (res) => {
-        console.log('getUserProfile success:', res.userInfo)
-        const userInfo = res.userInfo
-        this.setData({ userInfo })
+  onChooseAvatar(e) {
+    const { avatarUrl } = e.detail
+    this.setData({ avatarUrl })
+  },
 
-        // 调用云函数写入数据库
-        try {
-          const cloudRes = await wx.cloud.callFunction({
-            name: 'loginUser',
-            data: { userInfo }
-          })
-          console.log('云函数返回：', cloudRes.result)
-          wx.showToast({ title: '登录成功', icon: 'success' })
-        } catch (err) {
-          console.error('loginUser 调用失败', err)
-          wx.showToast({ title: '登录失败', icon: 'none' })
+  onInputNickName(e) {
+    this.setData({ nickName: e.detail.value })
+  },
+
+  async onSubmit() {
+    const { avatarUrl, nickName } = this.data
+    if (!avatarUrl || !nickName) {
+      wx.showToast({ title: '请完善头像和昵称', icon: 'none' })
+      return
+    }
+
+    wx.showLoading({ title: '保存中...' })
+
+    try {
+      const res = await wx.cloud.callFunction({
+        name: 'loginUser',
+        data: {
+          action: 'save',
+          userInfo: { avatarUrl, nickName }
         }
-      },
-      fail: (err) => {
-        console.error('getUserProfile fail', err)
-        wx.showToast({ title: '授权失败', icon: 'none' })
+      })
+
+      wx.hideLoading()
+      if (res.result.success) {
+        wx.showToast({ title: '保存成功', icon: 'success' })
+        this.setData({ userInfo: { avatarUrl, nickName } })
+      } else {
+        wx.showToast({ title: '保存失败', icon: 'none' })
       }
-    })
+    } catch (err) {
+      console.error(err)
+      wx.hideLoading()
+      wx.showToast({ title: '网络错误', icon: 'none' })
+    }
   }
 })

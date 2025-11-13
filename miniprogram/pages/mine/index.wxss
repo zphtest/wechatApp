@@ -1,72 +1,49 @@
-.mine-page {
+.container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background-color: #f7f7f7;
-  font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 60rpx 0;
 }
 
-/* 登录状态样式 */
-.user-card {
+.login-box {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background-color: #fff;
-  width: 85%;
-  padding: 60rpx 0;
-  border-radius: 24rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  gap: 30rpx;
+}
+
+.avatar-btn {
+  border: none;
+  background: none;
+  padding: 0;
 }
 
 .avatar {
-  width: 160rpx;
-  height: 160rpx;
+  width: 150rpx;
+  height: 150rpx;
   border-radius: 50%;
-  margin-bottom: 24rpx;
-  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  border: 2rpx solid #ddd;
 }
 
 .nickname {
-  font-size: 34rpx;
-  font-weight: 600;
-  color: #333;
+  width: 400rpx;
+  border: 1rpx solid #ccc;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  text-align: center;
 }
 
-/* 未登录状态样式 */
-.login-section {
+.save-btn {
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 10rpx;
+  padding: 20rpx 60rpx;
+  font-size: 32rpx;
+}
+
+.profile-box {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-}
-
-.default-avatar {
-  width: 160rpx;
-  height: 160rpx;
-  border-radius: 50%;
-  margin-bottom: 30rpx;
-  opacity: 0.6;
-}
-
-.login-btn {
-  background-color: #07c160;
-  color: white;
-  font-size: 30rpx;
-  border-radius: 12rpx;
-  padding: 18rpx 60rpx;
-  margin-top: 12rpx;
-  box-shadow: 0 6rpx 12rpx rgba(0, 0, 0, 0.1);
-}
-
-.login-btn:active {
-  background-color: #05a750;
-}
-
-.tip-text {
-  margin-top: 30rpx;
-  font-size: 26rpx;
-  color: #888;
+  gap: 20rpx;
 }

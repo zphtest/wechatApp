@@ -1,22 +1,23 @@
-<view class="mine-page">
-  <!-- 用户已登录 -->
-  <block wx:if="{{userInfo}}">
-    <view class="user-card">
-      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
-      <view class="nickname">{{userInfo.nickName}}</view>
+<view class="container">
+  <block wx:if="{{!userInfo}}">
+    <view class="login-box">
+      <button open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" class="avatar-btn">
+        <image src="{{avatarUrl || '/icons/default_avatar.png'}}" class="avatar"/>
+      </button>
+
+      <input class="nickname"
+             placeholder="请输入昵称"
+             value="{{nickName}}"
+             bindinput="onInputNickName" />
+
+      <button class="save-btn" bindtap="onSubmit">保存</button>
     </view>
   </block>
 
-  <!-- 用户未登录 -->
   <block wx:else>
-    <view class="login-section">
-      <image class="default-avatar" src="/icons/default_avatar.png" />
-      <button open-type="getUserProfile"
-              bindtap="onLogin"
-              class="login-btn">
-        微信一键登录
-      </button>
-      <view class="tip-text">登录后可管理和发布商品</view>
+    <view class="profile-box">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" />
+      <text class="nickname">{{userInfo.nickName}}</text>
     </view>
   </block>
 </view>

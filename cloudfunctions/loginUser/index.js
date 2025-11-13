@@ -1,52 +1,38 @@
+// 云函数入口文件
 const cloud = require('wx-server-sdk')
-cloud.init({ env: cloud.SYMBOL_CURRENT_ENV })
+cloud.init()
 const db = cloud.database()
+const USERS_COLLECTION = 'Users'
 
 exports.main = async (event, context) => {
-  try {
-    const wxContext = cloud.getWXContext()
-    const { userInfo } = event || {}
+  const wxContext = cloud.getWXContext()
+  const openid = wxContext.OPENID
+  const { action, userInfo } = event
 
-    // 获取 openid
-    const openid = wxContext.OPENID
-
-    // 查询用户是否存在
-    const userRes = await db.collection('Users').where({ openid }).get()
-
-    let userData = null
-
-    if (userRes.data.length === 0) {
-      // ⚡️ 没有传 userInfo（说明不是首次登录）
-      if (!userInfo) {
-        return { success: false, message: 'missing user info' }
-      }
-
-      // ✅ 新用户：写入数据库
-      userData = {
-        openid,
-        nickName: userInfo.nickName,
-        avatarUrl: userInfo.avatarUrl,
-        createTime: new Date()
-      }
-
-      await db.collection('Users').add({ data: userData })
-    } else {
-      // ✅ 老用户：直接读取数据库信息
-      userData = userRes.data[0]
-    }
-
-    // ✅ 返回统一结构
-    return {
-      success: true,
-      user: {
-        openid: userData.openid,
-        nickName: userData.nickName,
-        avatarUrl: userData.avatarUrl
-      }
-    }
-
-  } catch (err) {
-    console.error('loginUser error:', err)
-    return { success: false, error: err }
+  if (action === 'get') {
+    // 获取用户信息
+    const res = await db.collection(USERS_COLLECTION).where({ openid }).get()
+    return { data: res.data[0] || null }
   }
+
+  if (action === 'save') {
+    // 保存或更新用户信息
+    const { nickName, avatarUrl } = userInfo
+    const now = new Date()
+
+    const exist = await db.collection(USERS_COLLECTION).where({ openid }).get()
+    if (exist.data.length > 0) {
+      await db.collection(USERS_COLLECTION).doc(exist.data[0]._id).update({
+        data: { nickName, avatarUrl, updateTime: now }
+      })
+    } else {
+      await db.collection(USERS_COLLECTION).add({
+        data: { openid, nickName, avatarUrl, createTime: now }
+      })
+    }
+
+    return { success: true }
+  }
+
+  return { success: false, msg: 'Unknown action' }
 }
