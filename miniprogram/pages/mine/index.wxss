@@ -1,49 +1,65 @@
-.container {
+.mine-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 60rpx 0;
+  padding: 40rpx 20rpx;
+  background: #f7f8fa;
+  min-height: 100vh;
 }
 
-.login-box {
+/* 头像部分 */
+.avatar-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30rpx;
+  margin-bottom: 60rpx;
 }
 
-.avatar-btn {
-  border: none;
-  background: none;
+.avatar-wrapper {
   padding: 0;
+  width: 140rpx !important;
+  height: 140rpx !important;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 
 .avatar {
-  width: 150rpx;
-  height: 150rpx;
+  width: 140rpx;
+  height: 140rpx;
   border-radius: 50%;
-  border: 2rpx solid #ddd;
 }
 
-.nickname {
-  width: 400rpx;
-  border: 1rpx solid #ccc;
-  border-radius: 10rpx;
-  padding: 20rpx;
-  text-align: center;
+.avatar-tips {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 16rpx;
 }
 
+/* 昵称部分 */
+.info-section {
+  width: 90%;
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 60rpx;
+}
+
+.nickname-input {
+  font-size: 30rpx;
+  color: #333;
+}
+
+/* 保存按钮 */
 .save-btn {
+  width: 80%;
+  height: 88rpx;
+  line-height: 88rpx;
   background-color: #07c160;
   color: #fff;
-  border-radius: 10rpx;
-  padding: 20rpx 60rpx;
   font-size: 32rpx;
-}
-
-.profile-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20rpx;
+  border-radius: 44rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 12rpx rgba(7, 193, 96, 0.3);
 }

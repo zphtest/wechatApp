@@ -1,22 +1,14 @@
-<view class="mine-page">
-  <!-- 用户已登录 -->
-  <block wx:if="{{userInfo}}">
-    <view class="user-card">
-      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
-      <view class="nickname">{{userInfo.nickName}}</view>
-    </view>
-  </block>
-
-  <!-- 用户未登录 -->
-  <block wx:else>
-    <view class="login-section">
-      <image class="default-avatar" src="/icons/default_avatar.png" />
-      <button open-type="getUserProfile"
-              bindtap="onLogin"
-              class="login-btn">
-        微信一键登录
-      </button>
-      <view class="tip-text">登录后可管理和发布商品</view>
-    </view>
-  </block>
+<view wx:if="{{item}}">
+  <swiper indicator-dots="true" autoplay="false" interval="3000">
+    <block wx:for="{{item.images}}" wx:key="{{index}}">
+      <swiper-item><image src="{{item.images[index]}}" mode="aspectFit" style="width:100%;height:260px;" /></swiper-item>
+    </block>
+  </swiper>
+  <view class="info">
+    <view class="title">{{item.title}}</view>
+    <view class="price">￥{{item.price}}</view>
+    <view class="desc">{{item.desc}}</view>
+  </view>
+  <button bindtap="contactSeller" class="contact-btn">联系卖家</button>
 </view>
+<view wx:else>加载中...</view>

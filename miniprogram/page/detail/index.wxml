@@ -1,2 +1,20 @@
-<!--page/detail/index.wxml-->
-<text>page/detail/index.wxml</text>
+<view class="container">
+  <view class="avatar-section">
+    <image class="avatar" src="{{avatarUrl || '/icons/default_avatar.png'}}" />
+    <button class="choose-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      选择头像
+    </button>
+  </view>
+
+  <view class="name-section">
+    <input class="name-input" placeholder="请输入昵称" value="{{nickName}}" bindinput="onInputNickName" />
+  </view>
+
+  <button class="wechat-btn" bindtap="onGetWeChatProfile">
+    一键微信登录
+  </button>
+
+  <button class="save-btn" bindtap="onSubmit">
+    保存资料
+  </button>
+</view>

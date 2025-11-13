@@ -1,23 +1,29 @@
-<view class="container">
-  <block wx:if="{{!userInfo}}">
-    <view class="login-box">
-      <button open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" class="avatar-btn">
-        <image src="{{avatarUrl || '/icons/default_avatar.png'}}" class="avatar"/>
-      </button>
+<view class="mine-container" data-weui-theme="{{theme}}">
+  <!-- 头像选择 -->
+  <view class="avatar-section">
+    <button class="avatar-wrapper" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{avatarUrl || '/icons/default_avatar.png'}}"></image>
+    </button>
+    <text class="avatar-tips">点击头像更换</text>
+  </view>
 
-      <input class="nickname"
-             placeholder="请输入昵称"
-             value="{{nickName}}"
-             bindinput="onInputNickName" />
+  <!-- 昵称输入 -->
+  <view class="info-section">
+    <mp-form>
+      <mp-cells>
+        <mp-cell title="昵称">
+          <input 
+            type="nickname"
+            class="weui-input"
+            placeholder="请输入昵称"
+            bindinput="onNicknameInput"
+            value="{{nickName}}"
+          />
+        </mp-cell>
+      </mp-cells>
+    </mp-form>
+  </view>
 
-      <button class="save-btn" bindtap="onSubmit">保存</button>
-    </view>
-  </block>
-
-  <block wx:else>
-    <view class="profile-box">
-      <image class="avatar" src="{{userInfo.avatarUrl}}" />
-      <text class="nickname">{{userInfo.nickName}}</text>
-    </view>
-  </block>
+  <!-- 保存按钮 -->
+  <button class="save-btn" bindtap="onSaveProfile">保存资料</button>
 </view>

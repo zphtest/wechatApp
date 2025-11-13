@@ -1,77 +1,49 @@
-const db = wx.cloud.database()
-const USERS_COLLECTION = 'Users'
+const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
 
 Page({
   data: {
-    userInfo: null,
     avatarUrl: '',
     nickName: ''
   },
 
-  async onLoad() {
-    const res = await wx.cloud.callFunction({ name: 'loginUser', data: { action: 'get' } })
-    if (res.result && res.result.data) {
-      this.setData({ userInfo: res.result.data })
-    }
-  },
-
+  // 用户选择头像
   onChooseAvatar(e) {
-    const { avatarUrl } = e.detail
-    this.setData({ avatarUrl })
+    console.log('[mine] choose avatar', e)
+    this.setData({
+      avatarUrl: e.detail.avatarUrl
+    })
   },
 
-  onInputNickName(e) {
-    this.setData({ nickName: e.detail.value })
+  // 用户输入或授权昵称
+  onNicknameInput(e) {
+    console.log('[mine] nickname input', e)
+    this.setData({
+      nickName: e.detail.value
+    })
   },
 
-  async onSubmit() {
+  // 保存到数据库
+  async onSaveProfile() {
     const { avatarUrl, nickName } = this.data
-    if (!avatarUrl || !nickName) {
-      wx.showToast({ title: '请完善头像和昵称', icon: 'none' })
-      return
-    }
+    if (!nickName) return wx.showToast({ title: '请输入昵称', icon: 'none' })
 
-    wx.showLoading({ title: '上传头像中...' })
-    let cloudFileID = ''
+    // 上传头像到云存储
+    const cloudPath = `avatars/${Date.now()}-${Math.floor(Math.random() * 1000)}.png`
+    const upload = await wx.cloud.uploadFile({
+      cloudPath,
+      filePath: avatarUrl,
+    })
+    const fileID = upload.fileID
 
-    try {
-      // 上传头像到云存储
-      const fileName = `avatars/${Date.now()}-${Math.floor(Math.random() * 1000)}.jpg`
-      const uploadRes = await wx.cloud.uploadFile({
-        cloudPath: fileName,
-        filePath: avatarUrl, // 临时路径
-      })
-      cloudFileID = uploadRes.fileID
-      console.log('[mine] 头像上传成功:', cloudFileID)
-    } catch (err) {
-      console.error('[mine] 上传失败:', err)
-      wx.hideLoading()
-      wx.showToast({ title: '头像上传失败', icon: 'none' })
-      return
-    }
-
-    // 保存数据库
-    wx.showLoading({ title: '保存中...' })
-    try {
-      const res = await wx.cloud.callFunction({
-        name: 'loginUser',
-        data: {
-          action: 'save',
-          userInfo: { avatarUrl: cloudFileID, nickName }
-        }
-      })
-
-      wx.hideLoading()
-      if (res.result.success) {
-        wx.showToast({ title: '保存成功', icon: 'success' })
-        this.setData({ userInfo: { avatarUrl: cloudFileID, nickName } })
-      } else {
-        wx.showToast({ title: '保存失败', icon: 'none' })
+    // 保存用户信息
+    await wx.cloud.database().collection('Users').add({
+      data: {
+        avatar: fileID,
+        nickName,
+        createTime: new Date()
       }
-    } catch (err) {
-      console.error(err)
-      wx.hideLoading()
-      wx.showToast({ title: '网络错误', icon: 'none' })
-    }
+    })
+
+    wx.showToast({ title: '资料已保存' })
   }
 })
