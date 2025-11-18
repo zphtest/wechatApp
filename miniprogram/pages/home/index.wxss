@@ -81,18 +81,17 @@
 
 /* ✅ 发布按钮（悬浮） */
 .publish-btn {
-  position: fixed;
-  bottom: 60rpx;
-  right: 40rpx;
-  width: 120rpx;
-  height: 120rpx;
-  border-radius: 50%;
-  background-color: #07c160;
-  color: #fff;
-  font-size: 26rpx;
-  line-height: 120rpx;
-  text-align: center;
-  box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.25);
-  border: none;
-  z-index: 10;
+  width: 210rpx !important;
+  height: 80rpx !important;
+  position: fixed !important;
+  bottom: 60rpx !important;
+  right: 10rpx !important;
+  background-color: #07c160 !important;
+  color: #fff !important;
+  font-size: 30rpx !important;
+  line-height: 50rpx !important;
+  text-align: center !important;
+  box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.25) !important;
+  border: none !important;
+  z-index: 10 !important;
 }

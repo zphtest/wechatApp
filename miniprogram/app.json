@@ -7,9 +7,16 @@
     "pages/profile/index"
   ],
   "window": {
-    "navigationBarTitleText": "社区二手",
+    "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "社区二手",
     "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "darkmode": true,
+  "sitemapLocation": "sitemap.json",
+  "useExtendedLib": {
+    "weui": true
   },
   "tabBar":{
     "list": [

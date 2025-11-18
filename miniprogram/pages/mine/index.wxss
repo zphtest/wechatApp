@@ -53,13 +53,10 @@
 
 /* 保存按钮 */
 .save-btn {
-  width: 80%;
-  height: 88rpx;
-  line-height: 88rpx;
+  height: 90rpx;
   background-color: #07c160;
   color: #fff;
-  font-size: 32rpx;
+  font-size: 40rpx;
   border-radius: 44rpx;
-  text-align: center;
   box-shadow: 0 6rpx 12rpx rgba(7, 193, 96, 0.3);
 }

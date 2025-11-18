@@ -10,7 +10,6 @@
   <!-- 昵称输入 -->
   <view class="info-section">
     <mp-form>
-      <mp-cells>
         <mp-cell title="昵称">
           <input 
             type="nickname"
@@ -20,7 +19,6 @@
             value="{{nickName}}"
           />
         </mp-cell>
-      </mp-cells>
     </mp-form>
   </view>
 
